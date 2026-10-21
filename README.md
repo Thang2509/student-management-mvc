@@ -1,3 +1,4 @@
+# Võ Quốc Thắng
 # Student Management MVC — Hướng dẫn khởi tạo dự án
 
 Dự án minh họa mô hình **MVC thuần PHP** cho ứng dụng quản lý sinh viên, sử dụng **PHP, MySQL/MariaDB, XAMPP và Visual Studio Code**.
