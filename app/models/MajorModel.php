@@ -14,4 +14,11 @@ class MajorModel {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+    public function findById($major_code) {
+        $pdo = $this->db->getConnection();
+        $stmt = $pdo->prepare("SELECT * FROM majors WHERE major_code = :code LIMIT 1");
+        $stmt->bindValue(':code', $major_code, PDO::PARAM_STR);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
 }

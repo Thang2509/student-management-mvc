@@ -5,9 +5,7 @@
             <h4 class="mb-0">CẬP NHẬT THÔNG TIN SINH VIÊN</h4>
         </div>
         <div class="card-body">
-            <?php if (!empty($error)): ?>
-                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-            <?php endif; ?>
+            <?php require __DIR__ . '/../layouts/errors.php'; ?>
             <form method="POST" action="index.php?action=student-edit&id=<?= $student->student_id ?>">
                 <div class="mb-3">
                     <label class="form-label">Mã số sinh viên (Chỉ xem)</label>
@@ -15,15 +13,15 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Họ và Tên</label>
-                    <input type="text" name="fullname" class="form-control" value="<?= htmlspecialchars($student->fullname) ?>" required>
+                    <input type="text" name="fullname" class="form-control" maxlength="100" value="<?= htmlspecialchars($student->fullname) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($student->email) ?>" required>
+                    <input type="email" name="email" class="form-control" maxlength="100" value="<?= htmlspecialchars($student->email) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Số điện thoại</label>
-                    <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($student->phone) ?>" required>
+                    <input type="tel" name="phone" class="form-control" maxlength="10" pattern="0\d{9}" title="10 chữ số, bắt đầu bằng 0" value="<?= htmlspecialchars($student->phone) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Chuyển sang Lớp học</label>

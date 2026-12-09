@@ -12,6 +12,11 @@ class Router {
         $this->addRoute('student-create', 'StudentController', 'create');
         $this->addRoute('student-edit',   'StudentController', 'edit');
         $this->addRoute('student-delete', 'StudentController', 'delete');
+        // --- 3. Nhóm Quản lý Lớp học ---
+        $this->addRoute('classes',        'ClassController', 'index');
+        $this->addRoute('class-create',   'ClassController', 'create');
+        $this->addRoute('class-edit',     'ClassController', 'edit');
+        $this->addRoute('class-delete',   'ClassController', 'delete');
     }
     private function addRoute($action, $controller, $method) {
         $this->routes[$action] = [

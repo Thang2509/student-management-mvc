@@ -14,6 +14,24 @@
             <a href="index.php?action=student-create" class="btn btn-success">+ Thêm sinh viên</a>
         <?php endif; ?>
     </div>
+    <form method="GET" action="index.php" class="row g-2 mb-3">
+        <input type="hidden" name="action" value="students">
+        <?php if (!empty($selected_class)): ?>
+            <input type="hidden" name="class_code" value="<?= htmlspecialchars($selected_class) ?>">
+        <?php endif; ?>
+        <div class="col">
+            <input type="text" name="keyword" class="form-control" placeholder="Tìm theo MSSV, họ tên hoặc email..." value="<?= htmlspecialchars($keyword) ?>">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <?php if ($keyword !== ''): ?>
+                <a href="index.php?action=students<?= !empty($selected_class) ? '&class_code=' . urlencode($selected_class) : '' ?>" class="btn btn-outline-secondary">Xóa tìm kiếm</a>
+            <?php endif; ?>
+        </div>
+    </form>
+    <?php if ($keyword !== ''): ?>
+        <p class="text-muted">Tìm thấy <strong><?= count($students) ?></strong> sinh viên với từ khóa "<strong><?= htmlspecialchars($keyword) ?></strong>".</p>
+    <?php endif; ?>
     <div class="table-responsive">
         <table class="table table-striped table-hover border align-middle">
             <thead class="table-dark">
@@ -29,7 +47,7 @@
             <tbody>
                 <?php if (empty($students)): ?>
                     <tr>
-                        <td colspan="6" class="text-center text-muted">Không có sinh viên nào trong danh sách.</td>
+                        <td colspan="6" class="text-center text-muted"><?= $keyword !== '' ? 'Không tìm thấy sinh viên phù hợp với từ khóa.' : 'Không có sinh viên nào trong danh sách.' ?></td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($students as $st): ?>
